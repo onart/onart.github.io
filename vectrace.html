@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vectrace</title>
+<style>
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; }
+#yerm-view { display: block; width: 100vw; height: 100vh; height: 100dvh; border: 0; outline: none; touch-action: none; }
+#yerm-msg { position: fixed; left: 0; right: 0; top: 0; margin: 0; padding: 8px; color: #ccc;
+            font: 12px monospace; white-space: pre-wrap; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="yerm-view" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+<pre id="yerm-msg">불러오는 중…</pre>
+<script type="module">
+import createYerm from './yerm_vectrace_webgl.mjs';
+const canvas = document.getElementById('yerm-view');
+const msg = document.getElementById('yerm-msg');
+createYerm({
+    canvas,
+    locateFile: (path, prefix) => prefix + path,
+    print: (s) => console.log(s),
+    printErr: (s) => console.error(s),
+}).then(() => { msg.remove(); canvas.focus(); })
+  .catch((e) => { msg.textContent = '시작하지 못했습니다: ' + e; console.error(e); });
+</script>
+</body>
+</html>

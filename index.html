@@ -1,63 +1,56 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>찜질방</title>
-        <link href="css/base.css" rel="stylesheet">
-    </head>
-    <body>
-        <img src="">
-        <header>
-            <h1 id="top"><a href="#" onclick="changeView('')">42트</a></h1>
-            <nav>
-                <a href="#" class="hmenu" onclick="changeView('emspv.html')">GLSL -> SPIR-V 컴파일러</a>
-                <a href="#" class="hmenu" onclick="changeView('3toy.html')">GLSL practice</a>
-                <a href="#" class="hmenu" onclick="changeView('contour.html')">contour</a>
-                <a href="" class="hmenu">...</a>
-            </nav>
-        </header>
-        <left>
-            [A]
-            <br>
-            B
-            <hr>
-            [C]
-            <br>
-            D
-        </left>
-        <main>
-            <div class="title">
-                <b>[INDEX]</b>
-            </div>
-            <hr>
-            <div class="content">
-                <iframe id="innerscreen" src="#" style="visibility: hidden; height: 0;"></iframe><br>
-                우측 상단의 기능을 참고하세요.
-                <ul>
-                    <li>GLSL -> SPIR-V 컴파일러</li>
-                    <li>(예정)ktx2 BasisU 텍스처 인코더</li>
-                </ul>
-                <br>
-            </div>
-            <hr>
-            <div class="after">
-                after
-            </div>
-        </main>
-        <footer>
-            <a href="css/numsil.ttf" class="getsth">좌측 상단의 폰트(?)</a>
-        </footer>
-        <script>
-            function changeView(link){
-                if(link.length === 0){
-                    document.getElementById("innerscreen").setAttribute("src",link);
-                    document.getElementById("innerscreen").setAttribute("style","visibility: hidden; height: 0;");
-                }
-                else{
-                    document.getElementById("innerscreen").setAttribute("src",link);
-                    document.getElementById("innerscreen").setAttribute("style","width: 100%;height:1000px;");
-                }
-            }
-        </script>
-    </body>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>onart</title>
+<style>
+:root { --bg: #eaf6ff; --side: #6495ed; --side-fg: #fff; --fg: #222; --muted: #556; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; background: var(--bg); color: var(--fg);
+       font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; }
+nav { flex: 0 0 200px; padding: 12px 8px; background: var(--side); color: var(--side-fg); overflow-y: auto; }
+nav a { display: block; padding: 6px 10px; border-radius: 4px; color: inherit; text-decoration: none; }
+nav a:hover, nav a[aria-current="page"] { background: rgba(255,255,255,.25); }
+nav small { display: block; opacity: .8; font-size: 12px; }
+main { flex: 1; min-width: 0; display: flex; }
+#home { margin: auto; color: var(--muted); }
+#view { flex: 1; width: 100%; border: 0; background: #000; }
+[hidden] { display: none !important; }
+@media (max-width: 600px) {
+  body { flex-direction: column; }
+  nav { flex: none; display: flex; overflow-x: auto; padding: 6px; }
+  nav small { display: none; }
+  main { min-height: 0; flex: 1; }
+}
+</style>
+</head>
+<body>
+<nav id="menu">
+  <a href="#vectrace" data-src="vectrace.html">vectrace<small>비트맵 → 벡터(WebGL)</small></a>
+</nav>
+<main>
+  <p id="home">왼쪽 목록에서 고르십시오.</p>
+  <iframe id="view" title="앱" hidden allow="fullscreen; clipboard-read; clipboard-write"></iframe>
+</main>
+<script>
+const home = document.getElementById('home');
+const view = document.getElementById('view');
+const links = [...document.querySelectorAll('#menu a')];
+function route() {
+  const hit = links.find((a) => a.getAttribute('href') === location.hash);
+  links.forEach((a) => a === hit ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (hit) {
+    if (view.getAttribute('src') !== hit.dataset.src) view.src = hit.dataset.src;
+    view.hidden = false; home.hidden = true;
+    view.focus();
+  } else {
+    view.removeAttribute('src'); view.hidden = true; home.hidden = false;
+  }
+}
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
 </html>
