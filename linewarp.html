@@ -9,11 +9,15 @@ html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: 
 #yerm-view { display: block; width: 100vw; height: 100vh; height: 100dvh; border: 0; outline: none; touch-action: none; }
 #yerm-msg { position: fixed; left: 0; right: 0; top: 0; margin: 0; padding: 8px; color: #ccc;
             font: 12px monospace; white-space: pre-wrap; pointer-events: none; }
+#licenses { position: fixed; right: 8px; bottom: 6px; padding: 2px 6px; border-radius: 3px; background: rgba(0,0,0,.45);
+            color: #bbb; font: 12px system-ui, "Malgun Gothic", sans-serif; text-decoration: none; }
+#licenses:hover { color: #fff; }
 </style>
 </head>
 <body>
 <canvas id="yerm-view" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
 <pre id="yerm-msg">불러오는 중…</pre>
+<a id="licenses" href="linewarp_licenses.txt" target="_blank" rel="noopener">라이선스</a>
 <script type="module">
 import createYerm from './yerm_linewarp_webgpu.mjs';
 const canvas = document.getElementById('yerm-view');
